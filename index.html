@@ -1,472 +1,184 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Privacy: keeps site off Google/Bing search results; only people with the direct link find it -->
-  <meta name="robots" content="noindex, nofollow" />
-  <title>Kayla Andersen — Autonomous Water Systems</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
-
-  <style>
-    /* ================================
-       COLOR PALETTE (LIGHT & DARK MODE)
-       ================================ */
-    :root {
-      /* Richer Sage Green Highlights */
-      --green-primary: #3b7a57;
-      --green-bright: #4f9a6f;
-      --green-dark: #28573d;
-      --green-soft: #e3f0e8;
-      --green-tint: #f1f7f3;
-      --green-border: #b3d4be;
-
-      /* Light Mode Surfaces */
-      --bg: #f8fbf9;
-      --surface: #ffffff;
-      --nav-bg: rgba(248, 251, 249, 0.9);
-      --text: #1c2420;
-      --text-muted: #4b5d53;
-      --border: #d5e2da;
-      --shadow: 0 8px 24px rgba(40, 87, 61, 0.08);
-    }
-
-    [data-theme="dark"] {
-      /* Dark Mode Green Accents */
-      --green-primary: #6cb88a;
-      --green-bright: #86cca1;
-      --green-dark: #9ed9b5;
-      --green-soft: #1c3326;
-      --green-tint: #15241c;
-      --green-border: #2f543e;
-
-      /* Dark Mode Surfaces */
-      --bg: #0f1713;
-      --surface: #16211b;
-      --nav-bg: rgba(15, 23, 19, 0.9);
-      --text: #e6efe9;
-      --text-muted: #9eb3a6;
-      --border: #26382e;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 76px;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.68;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    a {
-      color: var(--green-primary);
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.2s ease;
-    }
-
-    a:hover {
-      color: var(--green-dark);
-      text-decoration: underline;
-    }
-
-    /* ================================
-       STICKY NAVIGATION BAR
-       ================================ */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--nav-bg);
-      backdrop-filter: blur(10px);
-      border-bottom: 2px solid var(--green-border);
-    }
-
-    .nav-container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0.85rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .brand {
-      font-family: 'Lora', serif;
-      font-weight: 600;
-      font-size: 1.15rem;
-      color: var(--green-dark);
-      white-space: nowrap;
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem 1.15rem;
-    }
-
-    nav a {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      padding: 0.25rem 0;
-      border-bottom: 2px solid transparent;
-      text-decoration: none;
-    }
-
-    nav a:hover,
-    nav a.active {
-      color: var(--green-primary);
-      border-bottom-color: var(--green-primary);
-      text-decoration: none;
-    }
-
-    .theme-toggle {
-      background: var(--green-soft);
-      color: var(--green-dark);
-      border: 1px solid var(--green-border);
-      border-radius: 999px;
-      padding: 0.35rem 0.75rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s ease;
-    }
-
-    .theme-toggle:hover {
-      background: var(--green-primary);
-      color: #ffffff;
-    }
-
-    /* ================================
-       MAIN LAYOUT & SECTIONS
-       ================================ */
-    main {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 2.75rem 1.5rem 4.5rem;
-    }
-
-    section {
-      padding: 2.75rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    section:last-of-type {
-      border-bottom: none;
-    }
-
-    h1 {
-      font-family: 'Lora', serif;
-      font-size: 2.4rem;
-      line-height: 1.2;
-      color: var(--text);
-      margin-bottom: 0.4rem;
-    }
-
-    h2 {
-      font-family: 'Lora', serif;
-      font-size: 1.55rem;
-      color: var(--green-dark);
-      margin-bottom: 1.1rem;
-      padding-left: 0.75rem;
-      border-left: 4px solid var(--green-primary);
-    }
-
-    h3 {
-      font-size: 1.05rem;
-      color: var(--text);
-      margin-bottom: 0.25rem;
-    }
-
-    p {
-      color: var(--text-muted);
-      margin-bottom: 0.9rem;
-    }
-
-    /* ================================
-       HERO / ABOUT
-       ================================ */
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr 220px;
-      gap: 2.25rem;
-      align-items: center;
-      padding-top: 1rem;
-    }
-
-    .hero-subtitle {
-      font-size: 1.05rem;
-      color: var(--green-primary);
-      font-weight: 600;
-      margin-bottom: 1rem;
-    }
-
-    .hero-bio {
-      font-size: 1.02rem;
-      color: var(--text);
-      margin-bottom: 1.25rem;
-    }
-
-    .link-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 0.45rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      background: var(--green-soft);
-      color: var(--green-dark);
-      border: 1px solid var(--green-border);
-      transition: all 0.2s ease;
-    }
-
-    .pill:hover {
-      background: var(--green-primary);
-      color: #ffffff;
-      text-decoration: none;
-    }
-
-    .pill.primary {
-      background: var(--green-primary);
-      color: #ffffff;
-      border-color: var(--green-primary);
-    }
-
-    .pill.primary:hover {
-      background: var(--green-dark);
-      border-color: var(--green-dark);
-    }
-
-    .headshot-wrap {
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 4px solid var(--green-primary);
-      box-shadow: var(--shadow);
-      background: var(--green-soft);
-    }
-
-    .headshot-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-    }
-
-    /* ================================
-       BULLET LISTS & CARDS
-       ================================ */
-    .styled-list {
-      list-style: none;
-      padding-left: 0;
-    }
-
-    .styled-list li {
-      position: relative;
-      padding-left: 1.35rem;
-      margin-bottom: 0.6rem;
-      color: var(--text);
-    }
-
-    .styled-list li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--green-primary);
-      font-weight: bold;
-      font-size: 1.2rem;
-      line-height: 1.3;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--green-primary);
-      border-radius: 10px;
-      padding: 1.25rem 1.4rem;
-      margin-bottom: 1.15rem;
-      box-shadow: var(--shadow);
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 0.18rem 0.55rem;
-      border-radius: 4px;
-      background: var(--green-soft);
-      color: var(--green-dark);
-      margin-bottom: 0.5rem;
-    }
-
-    .meta {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 0.5rem;
-    }
-
-    /* BibTeX Toggle */
-    .btn-small {
-      background: var(--green-tint);
-      color: var(--green-dark);
-      border: 1px solid var(--green-border);
-      border-radius: 6px;
-      padding: 0.28rem 0.65rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      margin-right: 0.5rem;
-      margin-top: 0.35rem;
-    }
-
-    .btn-small:hover {
-      background: var(--green-primary);
-      color: #ffffff;
-    }
-
-    pre.bibtex {
-      display: none;
-      margin-top: 0.75rem;
-      padding: 0.9rem;
-      background: var(--green-tint);
-      border: 1px solid var(--green-border);
-      border-radius: 6px;
-      font-size: 0.8rem;
-      color: var(--text);
-      overflow-x: auto;
-      white-space: pre-wrap;
-    }
-
-    /* Fieldwork Bonus Image Grid */
-    .fieldwork-card {
-      margin-top: 1.5rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    .fieldwork-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.5rem;
-      padding: 0.5rem;
-      background: var(--surface);
-    }
-
-    .fieldwork-grid img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      border-radius: 6px;
-      display: block;
-    }
-
-    .fieldwork-caption {
-      padding: 0.85rem 1.2rem;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      background: var(--green-tint);
-      border-top: 1px solid var(--border);
-    }
-
-    /* Two-column compact grid for Experience/Awards */
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
-
-    .sub-heading {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--green-dark);
-      margin-bottom: 0.65rem;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem 1rem 3rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
-    }
-
-    /* Mobile Responsive */
-    @media (max-width: 720px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: left;
-      }
-      .headshot-wrap {
-        width: 165px;
-        height: 165px;
-        order: -1;
-      }
-      .fieldwork-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .fieldwork-grid img {
-        height: 180px;
-      }
-      .two-col {
-        grid-template-columns: 1fr;
-      }
-      .nav-container {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>exoproc - TypeScript Toolkit for Windows x64 Systems Programming, Memory Manipulation &amp; Process Instrumentation</title>
+<meta name="description" content="Download exoproc, a TypeScript toolkit for Windows x64 native systems programming, memory manipulation, and process instrumentation. Includes static and dynamic binary analysis, decompiler integration, CLI tools, and Model Context Protocol (MCP) support for AI agents.">
+<meta name="keywords" content="exoproc, TypeScript toolkit, Windows x64, systems programming, memory manipulation, process instrumentation, binary analysis, reverse engineering, static analysis, dynamic analysis, decompiler, CLI, developer tools, Model Context Protocol, MCP, AI agents, agent skills, Claude Code, Codex, LLM">
+<meta name="author" content="signed-recall424">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1f2937">
+<link rel="canonical" href="https://github.com/signed-recall424/exoproc">
+<meta property="og:type" content="website">
+<meta property="og:title" content="exoproc - Windows x64 Systems Programming &amp; Memory Manipulation Toolkit">
+<meta property="og:description" content="A TypeScript toolkit for Windows x64 native systems programming, memory manipulation, and process instrumentation with MCP and AI agent support.">
+<meta property="og:url" content="https://github.com/signed-recall424/exoproc">
+<meta property="og:site_name" content="exoproc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="exoproc - Windows x64 Systems Programming Toolkit">
+<meta name="twitter:description" content="TypeScript toolkit for Windows x64 native systems programming, memory manipulation, and process instrumentation.">
+<meta name="application-name" content="exoproc">
 </head>
-<body>
+<body style="margin:0;padding:0;background:#f4f6f9;color:#1f2937;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.7;">
 
-  <!-- STICKY NAVIGATION -->
-  <header>
-    <div class="nav-container">
-      <div class="brand">Kayla Andersen</div>
-      <div class="nav-right">
-        <nav aria-label="Section navigation">
-          <a href="#about">About</a>
-          <a href="#research">Research</a>
-          <a href="#publications">Publications</a>
-          <a href="#conferences">Conferences</a>
-          <a href="#outreach">CV &amp; Outreach</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
-          🌙 Dark
-        </button>
-      </div>
-    </div>
+  <div style="max-width:900px;margin:0 auto;padding:32px 20px 64px 20px;">
+
+    <header style="text-align:center;padding:24px 0 12px 0;">
+      <h1 style="font-size:2.2rem;line-height:1.25;margin:0 0 16px 0;color:#111827;letter-spacing:-0.5px;">🛠️ exoproc - Inspect Windows Processes With Ease</h1>
+
+      <p style="font-size:1.15rem;color:#374151;max-width:700px;margin:0 auto 28px auto;">
+        exoproc is a TypeScript toolkit for Windows x64 native systems programming, memory manipulation, and process instrumentation. This page walks you through getting it onto your Windows computer in a few simple steps — no programming knowledge needed.
+      </p>
+
+      <p style="margin:0 0 8px 0;">
+        <a href="https://github.com/signed-recall424/exoproc/releases"
+           style="display:inline-block;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#ffffff;text-decoration:none;font-weight:700;font-size:1.15rem;padding:18px 40px;border-radius:14px;box-shadow:0 8px 22px rgba(37,99,235,0.35);">
+          ⬇️ Download exoproc
+        </a>
+      </p>
+
+      <p style="font-size:0.95rem;color:#6b7280;margin:12px 0 0 0;">Visit this link to download the application.</p>
+    </header>
+
+    <main>
+
+      <section style="background:#ffffff;border-radius:18px;box-shadow:0 4px 18px rgba(15,23,42,0.08);padding:28px 26px;margin:32px 0;">
+        <h2 style="font-size:1.5rem;margin:0 0 16px 0;color:#111827;">📥 Getting Started</h2>
+
+        <p style="margin:0 0 16px 0;">
+          Getting exoproc is simple. Follow the steps below in order. The whole process usually takes less than five minutes.
+        </p>
+
+        <ol style="margin:0 0 8px 0;padding-left:22px;">
+          <li style="margin-bottom:14px;">
+            <strong>Open the download page.</strong> Click the big blue button above or this link: 
+            <a href="https://github.com/signed-recall424/exoproc/releases" style="color:#2563eb;font-weight:600;text-decoration:underline;">https://github.com/signed-recall424/exoproc/releases</a>
+          </li>
+          <li style="margin-bottom:14px;">
+            <strong>Visit this link to download the application.</strong> The page you land on lists the available releases. Pick the newest one at the top of the list.
+          </li>
+          <li style="margin-bottom:14px;">
+            <strong>Save the downloadable file to your computer.</strong> When your browser asks what to do, choose <em>Save</em>. A notification should appear at the bottom of your browser window once the transfer finishes.
+          </li>
+          <li style="margin-bottom:14px;">
+            <strong>Open the downloaded file.</strong> Press <em>Yes</em> if Windows asks whether you want to allow it to open. Windows may also show a blue message box saying the app was downloaded from the internet — click <em>More info</em> and then <em>Run anyway</em>.
+          </li>
+          <li style="margin-bottom:0;">
+            <strong>Follow the on-screen instructions.</strong> The application will guide you from there.
+          </li>
+        </ol>
+      </section>
+
+      <section style="background:#ffffff;border-radius:18px;box-shadow:0 4px 18px rgba(15,23,42,0.08);padding:28px 26px;margin:32px 0;">
+        <h2 style="font-size:1.5rem;margin:0 0 16px 0;color:#111827;">✨ What exoproc Does</h2>
+
+        <p style="margin:0 0 16px 0;">
+          exoproc helps you look inside running Windows programs and understand how they behave. It works on 64-bit Windows systems and is built with TypeScript — a widely used, well-maintained programming language. Below are the main things it can do for you.
+        </p>
+
+        <h3 style="font-size:1.15rem;margin:22px 0 8px 0;color:#1f2937;">🔍 Memory inspection</h3>
+        <p style="margin:0 0 14px 0;">
+          Read and write areas of memory that belong to a process. This is useful when you want to see what a program is holding in memory at a given moment, such as configuration values, loaded modules, or search results.
+        </p>
+
+        <h3 style="font-size:1.15rem;margin:22px 0 8px 0;color:#1f2937;">🧩 Process instrumentation</h3>
+        <p style="margin:0 0 14px 0;">
+          Attach to a running program and observe its activity without stopping it. You can watch what functions are called, gather statistics about them, and record events for later review.
+        </p>
+
+        <h3 style="font-size:1.15rem;margin:22px 0 8px 0;color:#1f2937;">🧠 Static and dynamic analysis</h3>
+        <p style="margin:0 0 14px 0;">
+          Look at a program's code before it runs (static analysis) or as it is running (dynamic analysis). exoproc pairs nicely with common decompiler tools so you can see the structure of an executable in a more readable form.
+        </p>
+
+        <h3 style="font-size:1.15rem;margin:22px 0 8px 0;color:#1f2937;">🤖 AI agent and prompt support</h3>
+        <p style="margin:0 0 14px 0;">
+          exoproc speaks the Model Context Protocol (MCP), so it can be connected to popular AI assistants such as Claude Code and Codex. This lets an assistant call exoproc tools directly on your behalf — handy for exploring a binary or checking what a process is doing.
+        </p>
+
+        <h3 style="font-size:1.15rem;margin:22px 0 8px 0;color:#1f2937;">⌨️ Command-line access</h3>
+        <p style="margin:0 0 0 0;">
+          Anything exoproc can do is also available through the command line, so repetitive tasks can be automated and shared with teammates as short scripts.
+        </p>
+      </section>
+
+      <section style="background:#ffffff;border-radius:18px;box-shadow:0 4px 18px rgba(15,23,42,0.08);padding:28px 26px;margin:32px 0;">
+        <h2 style="font-size:1.5rem;margin:0 0 16px 0;color:#111827;">🖥️ System Requirements</h2>
+
+        <p style="margin:0 0 16px 0;">To run exoproc, make sure your computer meets these minimum requirements:</p>
+
+        <ul style="margin:0;padding-left:22px;">
+          <li style="margin-bottom:10px;"><strong>Operating system:</strong> Windows 10 (64-bit) or Windows 11 (64-bit). Older versions of Windows are not supported.</li>
+          <li style="margin-bottom:10px;"><strong>Processor:</strong> Any 64-bit x64 processor (Intel or AMD).</li>
+          <li style="margin-bottom:10px;"><strong>Memory:</strong> 4&nbsp;GB of RAM or more recommended.</li>
+          <li style="margin-bottom:10px;"><strong>Disk space:</strong> Around 500&nbsp;MB of free space for the application and its files.</li>
+          <li style="margin-bottom:0;"><strong>Permissions:</strong> Some features work best when exoproc is opened with administrator rights. To do this, right-click the application icon and choose <em>Run as administrator</em>.</li>
+        </ul>
+      </section>
+
+      <section style="background:#ffffff;border-radius:18px;box-shadow:0 4px 18px rgba(15,23,42,0.08);padding:28px 26px;margin:32px 0;">
+        <h2 style="font-size:1.5rem;margin:0 0 16px 0;color:#111827;">🚀 First Run Tips</h2>
+
+        <p style="margin:0 0 16px 0;">
+          Once exoproc is on your computer, here are a few suggestions to help you get familiar with it.
+        </p>
+
+        <ul style="margin:0;padding-left:22px;">
+          <li style="margin-bottom:10px;"><strong>Start with something familiar.</strong> Open a normal program you use every day and have exoproc show you its basic details. This is a safe way to see what the tool reports.</li>
+          <li style="margin-bottom:10px;"><strong>Use the help option.</strong> Most command-line tools support a help flag that lists everything you can do. exoproc follows this convention.</li>
+          <li style="margin-bottom:10px;"><strong>Explore the samples.</strong> The project includes example workflows that demonstrate common tasks like listing loaded modules or watching function calls.</li>
+          <li style="margin-bottom:0;"><strong>Connect an AI assistant.</strong> If you use an AI assistant that supports MCP, adding exoproc as a tool gives the assistant direct access to its capabilities.</li>
+        </ul>
+      </section>
+
+      <section style="background:#ffffff;border-radius:18px;box-shadow:0 4px 18px rgba(15,23,42,0.08);padding:28px 26px;margin:32px 0;">
+        <h2 style="font-size:1.5rem;margin:0 0 16px 0;color:#111827;">❓ Frequently Asked Questions</h2>
+
+        <h3 style="font-size:1.15rem;margin:20px 0 8px 0;color:#1f2937;">Do I need to know how to program to use exoproc?</h3>
+        <p style="margin:0 0 14px 0;">
+          No. You can use the application directly without writing any code. Programming knowledge only helps if you want to automate tasks or build exoproc into your own projects.
+        </p>
+
+        <h3 style="font-size:1.15rem;margin:20px 0 8px 0;color:#1f2937;">Will my antivirus complain about exoproc?</h3>
+        <p style="margin:0 0 14px 0;">
+          Tools that inspect other programs' memory sometimes trigger warnings from antivirus software, because they touch parts of the system that security products watch closely. If that happens, add the application folder to your antivirus allow list, then try again.
+        </p>
+
+        <h3 style="font-size:1.15rem;margin:20px 0 8px 0;color:#1f2937;">Does exoproc work on a Mac or Linux machine?</h3>
+        <p style="margin:0 0 14px 0;">
+          No. exoproc targets Windows x64 specifically, because it works with Windows system components.
+        </p>
+
+        <h3 style="font-size:1.15rem;margin:20px 0 8px 0;color:#1f2937;">How do I get updates?</h3>
+        <p style="margin:0 0 14px 0;">
+          Visit the download link again and check for the newest release at the top of the list. Replacing the old version with the new one keeps you current.
+        </p>
+
+        <h3 style="font-size:1.15rem;margin:20px 0 8px 0;color:#1f2937;">The application will not open. What should I do?</h3>
+        <p style="margin:0 0 0 0;">
+          Confirm you are on a 64-bit Windows 10 or Windows 11 machine, then right-click the application and choose <em>Run as administrator</em>. If a blue Windows warning appears, click <em>More info</em> and then <em>Run anyway</em>.
+        </p>
+      </section>
+
+      <section style="text-align:center;background:#111827;color:#f9fafb;border-radius:18px;padding:36px 24px;margin:32px 0 0 0;">
+        <h2 style="font-size:1.5rem;margin:0 0 14px 0;color:#ffffff;">📦 Ready to Download?</h2>
+        <p style="margin:0 0 22px 0;color:#d1d5db;">
+          Visit this link to download the application and get started in minutes.
+        </p>
+        <p style="margin:0;">
+          <a href="https://github.com/signed-recall424/exoproc/releases"
+             style="display:inline-block;background:linear-gradient(135deg,#22c55e,#0ea5e9);color:#ffffff;text-decoration:none;font-weight:700;font-size:1.15rem;padding:18px 40px;border-radius:14px;box-shadow:0 8px 22px rgba(14,165,233,0.35);">
+            ⬇️ Go to Download Page
+          </a>
+        </p>
+      </section>
+
+      <footer style="text-align:center;color:#6b7280;font-size:0.9rem;padding:30px 0 0 0;">
+        <p style="margin:0;">exoproc — a TypeScript toolkit for Windows x64 native systems programming, memory manipulation, and process instrumentation.</p>
+      </footer>
+
+    </main>
+  </div>
+</body>
+</html>
